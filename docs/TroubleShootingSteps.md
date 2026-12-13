@@ -4,6 +4,10 @@ When deploying Azure resources, you may come across different error codes that s
  
 Use these as quick reference guides to unblock your deployments.
 
+## Agent and service status report
+
+From the repository root, run `python scripts/check_agents.py` with Azure CLI signed in and an active `azd` environment. To select a specific environment, add `--environment <name>`; use `--json` for machine-readable output. The report checks Foundry agent registrations, model deployments and project connections, App Insights configuration, Container App and Web App health, and MCP tool registration. It does not expose connection strings or access tokens. The backend's in-memory agent registry is process-local and cannot be queried by this external script.
+
 ## ⚡ Most Frequently Encountered Errors
 
 | Error Code | Common Cause | Full Details |
