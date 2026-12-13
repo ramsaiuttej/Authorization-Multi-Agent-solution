@@ -1489,10 +1489,10 @@ module webServerFarm 'br/public:avm/res/web/serverfarm:0.7.0' = {
     // WAF aligned configuration for Monitoring
     diagnosticSettings: enableMonitoring ? [{ workspaceResourceId: logAnalyticsWorkspaceResourceId }] : null
     // WAF aligned configuration for Scalability
-    skuName: enableScalability || enableRedundancy ? 'P1v4' : 'B3'
-    skuCapacity: enableScalability ? 3 : 1
+    skuName: 'B3'
+    skuCapacity: 1
     // WAF aligned configuration for Redundancy
-    zoneRedundant: enableRedundancy ? true : false
+    zoneRedundant: false
   }
 }
 

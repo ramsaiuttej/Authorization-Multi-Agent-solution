@@ -192,6 +192,8 @@ Review the configuration options below. You can customize any settings that meet
 | **Framework** | Basic configuration | [Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/) |
 | **Features** | Core functionality | Reliability, security, operational excellence |
 
+The App Service plan uses the Basic B3 SKU with one worker to comply with environments that restrict permitted App Service SKUs and to limit quota use. The `enableScalability` and `enableRedundancy` settings do not change this plan. If deployment still fails with an App Service quota error, request additional quota or choose another region.
+
 **To use production configuration:**
 
 **Prerequisite** — Enable the Microsoft.Compute/EncryptionAtHost feature for every subscription (and region, if required) where you plan to deploy VMs or VM scale sets with `encryptionAtHost: true`. Repeat the registration steps below for each target subscription (and for each region when applicable). This step is required for **WAF-aligned** (production) deployments.
